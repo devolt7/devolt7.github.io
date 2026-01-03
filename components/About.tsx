@@ -417,17 +417,22 @@ const HologramCard = ({
             layout
             variants={variants}
             className="relative z-10 h-full"
-      onClick={onClick}
     >
-            <div className={`
+            <div 
+                onClick={onClick}
+                className={`
                 relative w-full bg-slate-900/90 backdrop-blur-xl 
-                border rounded-xl overflow-hidden cursor-pointer
-                transition-all duration-300 ease-out h-40 sm:h-44 lg:h-44 min-h-[10rem]
+                border rounded-xl overflow-hidden cursor-pointer group
+                transition-all duration-300 ease-out min-h-[11rem]
                 ${isOpen 
                         ? `border-${color}-500 shadow-[0_0_20px_rgba(var(--color),0.15)] scale-[1.02]` 
                         : `border-slate-800 hover:border-${color}-500/50 hover:shadow-[0_0_15px_rgba(var(--color),0.1)] hover:-translate-y-1`
                 }
-            `}>
+            `}
+                role="button" 
+                tabIndex={0} 
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } }}
+            >
         
         {/* Holographic Grid (Visible on Active/Hover) */}
         <div className={`absolute inset-0 bg-[linear-gradient(rgba(var(--color),0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(var(--color),0.05)_1px,transparent_1px)] bg-[size:10px_10px] opacity-0 ${isOpen ? 'opacity-100' : 'group-hover:opacity-50'} transition-opacity duration-500 pointer-events-none`}></div>

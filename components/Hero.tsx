@@ -324,7 +324,7 @@ const Hero: React.FC = () => {
         >
             {/* The 3D Rotating Card Wrapper */}
             <motion.div 
-                className="relative w-72 h-80 sm:w-96 sm:h-[28rem] lg:w-[30rem] lg:h-[34rem]"
+                className="relative w-72 h-[22rem] sm:w-96 sm:h-[30rem] lg:w-[30rem] lg:h-[38rem]"
                 style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
                 // Floating animation
                 animate={{ y: [0, -10, 0] }}
