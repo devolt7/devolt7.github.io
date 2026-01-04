@@ -10,7 +10,7 @@ const projects: Project[] = [
     description: "A high-performance, animated personal portfolio platform designed to replace traditional resumes with an interactive, scalable experience. Features optimized rendering and component-driven UI.",
     tags: ["React 18", "Framer Motion", "Tailwind"],
     image: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=1000&auto=format&fit=crop",
-    link: "https://github.com/devolt7",
+    link: "https://resumeforged.vercel.app/",
     color: "cyan"
   },
   {
@@ -114,6 +114,8 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
         <div className="flex gap-4">
           <motion.a
             href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className={`flex-1 text-white py-2 rounded-lg font-bold flex items-center justify-center gap-2 transition-all shadow-lg ${
@@ -128,6 +130,8 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
           {/* Jelly Pop Github Button */}
           <motion.a
             href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ 
               scale: [1, 1.15, 0.9, 1.1, 1],
               backgroundColor: "#1e293b", 
