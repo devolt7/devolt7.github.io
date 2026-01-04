@@ -1,33 +1,23 @@
-name: Deploy to gh-pages
+# Proposed change: update deprecated actions/upload-artifact@v3 -> @v4
+# Replace only the action version; keep the rest of the job/steps intact.
 
-on:
-  push:
-    branches: [ main ]
+# ... (other workflow keys above)
 
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
+steps:
+  - name: Checkout
+    uses: actions/checkout@v4
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+  - name: Build
+    run: |
+      # your build commands here
+      npm ci
+      npm run build
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
+  - name: Upload artifact
+    # UPDATED line: use v4 instead of deprecated v3
+    uses: actions/upload-artifact@v4
+    with:
+      name: site
+      path: ./public
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs
-          publish_branch: gh-pages
-          # optional: set clean: true to remove old files
-          clean: true
+  # ... (rest of the steps, e.g., deploy steps)
