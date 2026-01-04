@@ -1,23 +1,54 @@
-# Proposed change: update deprecated actions/upload-artifact@v3 -> @v4
-# Replace only the action version; keep the rest of the job/steps intact.
+# Valid GitHub Actions workflow structure
+# Replace node-version, build commands, publish_dir etc. to match your project.
 
-# ... (other workflow keys above)
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Build
-    run: |
-      # your build commands here
-      npm ci
-      npm run build
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
 
-  - name: Upload artifact
-    # UPDATED line: use v4 instead of deprecated v3
-    uses: actions/upload-artifact@v4
-    with:
-      name: site
-      path: ./public
+      - name: Install dependencies
+        run: npm ci
 
-  # ... (rest of the steps, e.g., deploy steps)
+      - name: Build
+        run: npm run build --if-present
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: ./public
+
+      # Example deploy to GitHub Pages using peaceiris/actions-gh-pages.
+      # Replace this step with your actual deploy action if you use Netlify/Vercel/custom host.
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
