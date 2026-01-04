@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import heroImg from './heroimg.jpeg';
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence, Variants } from 'framer-motion';
 import { ArrowDown, Github, Linkedin, Mail, Coffee, Bug, Zap, FileDown, Heart } from 'lucide-react';
 
@@ -345,7 +344,7 @@ const Hero: React.FC = () => {
                     style={{ transform: "translateZ(0px)" }}
                 >
                     <img
-                      src={heroImg}
+                      src="/components/heroimg.jpeg"
                       alt="Devkant Prajapati"
                       className="w-full h-full object-cover object-center opacity-90 transition-transform duration-700 group-hover:scale-105"
                     />

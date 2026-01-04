@@ -118,15 +118,12 @@ const achievements: Achievement[] = [
 
 // --- COMPONENT: EXPANDABLE ACHIEVEMENT CARD ---
 // Now accepts props for controlled state
-const AchievementCard = ({ 
-    item, 
-    isOpen, 
-    onClick 
-}: { 
-    item: Achievement; 
-    isOpen: boolean; 
-    onClick: () => void 
+const AchievementCard: React.FC<{ item: Achievement; isOpen: boolean; onClick: () => void }> = ({
+    item,
+    isOpen,
+    onClick
 }) => {
+    const Icon = item.icon as any;
     return (
         <motion.div
             layout // Enable layout animation for smooth resizing
@@ -140,7 +137,7 @@ const AchievementCard = ({
             <motion.div layout="position" className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <div className={`p-2 rounded-lg bg-${item.color}-500/10 text-${item.color}-400`}>
-                        <item.icon size={20} />
+                        <Icon size={20} />
                     </div>
                     <h4 className={`font-bold text-sm ${isOpen ? 'text-white' : 'text-slate-300'}`}>{item.title}</h4>
                 </div>

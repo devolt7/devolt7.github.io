@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 // --- ELITE BACKGROUND: Digital Particle Atmosphere ---
 // Replaces the "bakwaas" (chaotic) animation with something smooth and premium.
 
-const Particle = ({ delay, xStart }: { delay: number, xStart: number }) => (
+const Particle: React.FC<{ delay: number; xStart: number }> = ({ delay, xStart }) => (
     <motion.div
         className="absolute w-1 h-1 bg-cyan-400 rounded-full opacity-0"
         style={{ left: `${xStart}%`, top: '100%' }}
