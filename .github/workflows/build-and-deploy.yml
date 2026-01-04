@@ -1,0 +1,23 @@
+# Proposed change: update deprecated actions/upload-artifact@v3 -> @v4
+# Replace only the action version; keep the rest of the job/steps intact.
+
+# ... (other workflow keys above)
+
+steps:
+  - name: Checkout
+    uses: actions/checkout@v4
+
+  - name: Build
+    run: |
+      # your build commands here
+      npm ci
+      npm run build
+
+  - name: Upload artifact
+    # UPDATED line: use v4 instead of deprecated v3
+    uses: actions/upload-artifact@v4
+    with:
+      name: site
+      path: ./public
+
+  # ... (rest of the steps, e.g., deploy steps)
