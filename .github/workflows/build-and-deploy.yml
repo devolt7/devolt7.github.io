@@ -1,23 +1,43 @@
-# Proposed change: update deprecated actions/upload-artifact@v3 -> @v4
-# Replace only the action version; keep the rest of the job/steps intact.
+name: Build and deploy to GitHub Pages
 
-# ... (other workflow keys above)
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-  - name: Build
-    run: |
-      # your build commands here
-      npm ci
-      npm run build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Upload artifact
-    # UPDATED line: use v4 instead of deprecated v3
-    uses: actions/upload-artifact@v4
-    with:
-      name: site
-      path: ./public
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
 
-  # ... (rest of the steps, e.g., deploy steps)
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build --if-present
+
+      # Update this path if your build output is not ./public
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v1
