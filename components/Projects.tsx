@@ -59,7 +59,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; expanded: boolean
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -10 }}
-      className={`bg-slate-900 rounded-xl overflow-hidden border ${isInProgress ? 'border-purple-500/30 hover:border-purple-500' : 'border-slate-800 hover:border-cyan-500/50'} shadow-xl group transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,0,0,0.3)]`}
+      className={`bg-slate-900 rounded-xl border ${isInProgress ? 'border-purple-500/30 hover:border-purple-500' : 'border-slate-800 hover:border-cyan-500/50'} shadow-xl group transition-all duration-500 hover:shadow-[0_0_25px_rgba(0,0,0,0.3)] ${expanded ? 'overflow-visible' : 'overflow-hidden'}`}
     >
       {/* Browser Header - Dark Mode */}
       <div className="bg-slate-950 p-3 flex items-center gap-2 border-b border-slate-800">
@@ -91,15 +91,6 @@ const ProjectCard: React.FC<{ project: Project; index: number; expanded: boolean
 
       {/* Content */}
       <div className="p-6 relative">
-        {/* Expand toggle */}
-        <button
-          onClick={(e) => { e.stopPropagation(); onToggle(); }}
-          aria-expanded={expanded}
-          className="absolute top-4 right-4 z-30 bg-slate-800/60 hover:bg-slate-800 text-slate-300 p-2 rounded-md border border-slate-700 transition-colors"
-          title={expanded ? 'Collapse' : 'Expand'}
-        >
-          {expanded ? '−' : '+'}
-        </button>
         <div className="flex justify-between items-start mb-4">
           <h3 className={`text-xl font-bold font-sci-fi text-white ${isInProgress ? 'group-hover:text-purple-400' : 'group-hover:text-cyan-400'} transition-colors`}>{project.title}</h3>
           <motion.div 
@@ -110,9 +101,17 @@ const ProjectCard: React.FC<{ project: Project; index: number; expanded: boolean
           </motion.div>
         </div>
         
-        <div className="text-slate-400 mb-6 text-sm leading-relaxed transition-[max-height] duration-400 overflow-hidden" style={{ maxHeight: expanded ? 1200 : 72 }}>
+        <div className={`text-slate-400 mb-6 text-sm leading-relaxed transition-all duration-500 ${expanded ? '' : 'line-clamp-3'}`}>
           <p>{project.description}</p>
         </div>
+        
+        {/* Expand/Collapse button */}
+        <button
+          onClick={onToggle}
+          className={`text-xs font-bold mb-4 px-3 py-1.5 rounded-md transition-all ${isInProgress ? 'text-purple-400 hover:bg-purple-500/10 border border-purple-500/30' : 'text-cyan-400 hover:bg-cyan-500/10 border border-cyan-500/30'}`}
+        >
+          {expanded ? '− Show Less' : '+ Read More'}
+        </button>
         
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tags.map(tag => (

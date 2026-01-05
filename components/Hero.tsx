@@ -314,7 +314,7 @@ const Hero: React.FC = () => {
         
         {/* LEFT: 3D Profile Container */}
         <motion.div 
-            className="order-1 flex justify-center lg:justify-end relative group perspective-1000"
+            className="order-2 lg:order-1 flex justify-center lg:justify-end relative group perspective-1000"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -445,7 +445,7 @@ const Hero: React.FC = () => {
 
         {/* RIGHT: Text Content with Staggered Animation */}
         <motion.div 
-            className="order-2 text-center lg:text-left pt-6 lg:pt-0 pointer-events-none md:pointer-events-auto"
+            className="order-1 lg:order-2 text-center lg:text-left pt-6 lg:pt-0 pointer-events-none md:pointer-events-auto"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
