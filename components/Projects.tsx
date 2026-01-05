@@ -10,7 +10,7 @@ const projects: Project[] = [
     description: "A high-performance, animated personal portfolio platform designed to replace traditional resumes with an interactive, scalable experience. Features optimized rendering and component-driven UI.",
     tags: ["React 18", "Framer Motion", "Tailwind"],
     image: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?q=80&w=1000&auto=format&fit=crop",
-    link: "https://github.com/devolt7",
+    link: "https://resumeforged.vercel.app/",
     color: "cyan"
   },
   {
