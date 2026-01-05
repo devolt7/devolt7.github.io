@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ExternalLink, Github, Layers, SearchX } from 'lucide-react';
 import { Project } from '../types';
@@ -52,7 +52,7 @@ const cardVariants: Variants = {
   }
 };
 
-const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
+const ProjectCard: React.FC<{ project: Project; index: number; expanded: boolean; onToggle: () => void }> = ({ project, index, expanded, onToggle }) => {
   const isInProgress = project.tags.includes("In Progress") || project.title.includes("AI Content");
 
   return (
@@ -91,6 +91,15 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
       {/* Content */}
       <div className="p-6 relative">
+        {/* Expand toggle */}
+        <button
+          onClick={(e) => { e.stopPropagation(); onToggle(); }}
+          aria-expanded={expanded}
+          className="absolute top-4 right-4 z-30 bg-slate-800/60 hover:bg-slate-800 text-slate-300 p-2 rounded-md border border-slate-700 transition-colors"
+          title={expanded ? 'Collapse' : 'Expand'}
+        >
+          {expanded ? '−' : '+'}
+        </button>
         <div className="flex justify-between items-start mb-4">
           <h3 className={`text-xl font-bold font-sci-fi text-white ${isInProgress ? 'group-hover:text-purple-400' : 'group-hover:text-cyan-400'} transition-colors`}>{project.title}</h3>
           <motion.div 
@@ -101,7 +110,9 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
           </motion.div>
         </div>
         
-        <p className="text-slate-400 mb-6 text-sm leading-relaxed min-h-[60px]">{project.description}</p>
+        <div className="text-slate-400 mb-6 text-sm leading-relaxed transition-[max-height] duration-400 overflow-hidden" style={{ maxHeight: expanded ? 1200 : 72 }}>
+          <p>{project.description}</p>
+        </div>
         
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tags.map(tag => (
@@ -151,6 +162,11 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 };
 
 const Projects: React.FC = () => {
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+
+  const toggleExpand = (id: number) => {
+    setExpandedId(prev => (prev === id ? null : id));
+  };
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { 
@@ -198,7 +214,7 @@ const Projects: React.FC = () => {
         >
           {projects.length > 0 ? (
             projects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} />
+                <ProjectCard key={project.id} project={project} index={index} expanded={expandedId === project.id} onToggle={() => toggleExpand(project.id)} />
             ))
           ) : (
             <div className="col-span-full flex flex-col items-center justify-center text-center p-12 border border-slate-800 border-dashed rounded-xl bg-slate-900/50 text-slate-500">
