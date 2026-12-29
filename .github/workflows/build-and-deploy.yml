@@ -35,6 +35,11 @@ jobs:
       - name: Build project
         run: npm run build
 
+      - name: Copy app-ads.txt and privacy-policy into dist
+        run: |
+          if [ -f app-ads.txt ]; then cp app-ads.txt dist/; fi
+          if [ -d privacy-policy ]; then cp -r privacy-policy dist/; fi
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
